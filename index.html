@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل Laravel الشامل - من الصفر إلى الاحتراف</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff6b6b, #4ecdc4);
+            border-radius: 10px;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        
+        .card-gradient {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+        }
+        
+        .laravel-gradient {
+            background: linear-gradient(135deg, #ff2d20 0%, #ff6b6b 100%);
+        }
+        
+        .concept-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .concept-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(255, 45, 32, 0.25);
+        }
+        
+        .level-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .progress-ring {
+            transition: stroke-dashoffset 0.5s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff2d20, #ff6b6b);
+            border-radius: 2px;
+        }
+        
+        .glow {
+            box-shadow: 0 0 40px rgba(255, 45, 32, 0.3);
+        }
+        
+        .topic-expanded {
+            max-height: 2000px !important;
+            opacity: 1 !important;
+        }
+        
+        .checkmark {
+            transition: all 0.3s ease;
+        }
+        
+        .checked .checkmark {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border-color: #10b981;
+        }
+        
+        .checked .checkmark i {
+            opacity: 1;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #ff2d20;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff2d20' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 laravel-gradient rounded-xl flex items-center justify-center glow">
+                        <i class="fab fa-laravel text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">Laravel Master</h1>
+                        <p class="text-xs text-gray-400">رحلتك نحو الاحتراف</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#intro" class="nav-link text-gray-300 hover:text-white transition">المقدمة</a>
+                    <a href="#roadmap" class="nav-link text-gray-300 hover:text-white transition">خارطة الطريق</a>
+                    <a href="#concepts" class="nav-link text-gray-300 hover:text-white transition">المفاهيم</a>
+                    <a href="#progress" class="nav-link text-gray-300 hover:text-white transition">تقدمي</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-left">
+                        <p class="text-xs text-gray-400">نسبة الإنجاز</p>
+                        <p class="text-lg font-bold text-green-400" id="totalProgress">0%</p>
+                    </div>
+                    <button onclick="resetProgress()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition" title="إعادة تعيين">
+                        <i class="fas fa-redo text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 hero-pattern relative overflow-hidden" id="intro">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-red-500/20 border border-red-500/30 rounded-full px-6 py-2 mb-8">
+                    <i class="fas fa-rocket text-red-400"></i>
+                    <span class="text-red-300 text-sm">الدليل الشامل والوحيد الذي تحتاجه</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    أتقن <span class="text-transparent bg-clip-text bg-gradient-to-l from-red-400 to-red-600">Laravel</span>
+                    <br>من الصفر إلى الاحتراف
+                </h1>
+                
+                <p class="text-xl text-gray-400 mb-10 leading-relaxed">
+                    رحلة تعليمية منظمة تأخذك خطوة بخطوة عبر جميع مفاهيم Laravel
+                    <br>مع التسلسل العلمي الصحيح والإنجازات المطلوبة في كل مرحلة
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-16">
+                    <a href="#concepts" class="group laravel-gradient px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl hover:shadow-red-500/25 transition-all duration-300 flex items-center gap-3">
+                        <span>ابدأ رحلتك</span>
+                        <i class="fas fa-arrow-left group-hover:-translate-x-2 transition-transform"></i>
+                    </a>
+                    <a href="#roadmap" class="px-8 py-4 rounded-xl font-bold text-lg border-2 border-gray-600 hover:border-red-500 hover:bg-red-500/10 transition-all duration-300">
+                        شاهد خارطة الطريق
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="card-gradient rounded-2xl p-6 border border-gray-700/50">
+                        <div class="text-4xl font-black text-red-400 mb-2">18</div>
+                        <div class="text-gray-400">قسم رئيسي</div>
+                    </div>
+                    <div class="card-gradient rounded-2xl p-6 border border-gray-700/50">
+                        <div class="text-4xl font-black text-blue-400 mb-2">150+</div>
+                        <div class="text-gray-400">مفهوم</div>
+                    </div>
+                    <div class="card-gradient rounded-2xl p-6 border border-gray-700/50">
+                        <div class="text-4xl font-black text-green-400 mb-2">50+</div>
+                        <div class="text-gray-400">إنجاز</div>
+                    </div>
+                    <div class="card-gradient rounded-2xl p-6 border border-gray-700/50">
+                        <div class="text-4xl font-black text-purple-400 mb-2">∞</div>
+                        <div class="text-gray-400">مشاريع ممكنة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="py-20 relative" id="roadmap">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4 relative inline-block section-title">خارطة الطريق</h2>
+                <p class="text-gray-400 mt-8">المسار الكامل من مبتدئ إلى محترف</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute right-1/2 transform translate-x-1/2 h-full w-1 bg-gradient-to-b from-red-500 via-yellow-500 to-green-500 rounded-full hidden md:block"></div>
+                
+                <div class="space-y-8">
+                    <!-- Level 1 -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 text-left md:text-right order-2 md:order-1">
+                            <div class="card-gradient rounded-2xl p-6 border border-red-500/30 hover:border-red-500 transition">
+                                <div class="flex items-center gap-3 justify-end mb-3">
+                                    <span class="text-red-400 font-bold">المستوى الأول</span>
+                                    <div class="w-10 h-10 bg-red-500/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-seedling text-red-400"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">الأساسيات والبداية</h3>
+                                <p class="text-gray-400 text-sm">PHP, Composer, MVC, التثبيت, بنية المشروع</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 laravel-gradient rounded-full flex items-center justify-center z-10 glow order-1 md:order-2">
+                            <span class="font-bold">1</span>
+                        </div>
+                        <div class="flex-1 order-3"></div>
+                    </div>
+                    
+                    <!-- Level 2 -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 order-3 md:order-1"></div>
+                        <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center z-10 shadow-lg shadow-orange-500/30 order-1 md:order-2">
+                            <span class="font-bold">2</span>
+                        </div>
+                        <div class="flex-1 text-right order-2 md:order-3">
+                            <div class="card-gradient rounded-2xl p-6 border border-orange-500/30 hover:border-orange-500 transition">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-route text-orange-400"></i>
+                                    </div>
+                                    <span class="text-orange-400 font-bold">المستوى الثاني</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">التوجيه والمتحكمات</h3>
+                                <p class="text-gray-400 text-sm">Routes, Controllers, Middleware, Requests</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 3 -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 text-left md:text-right order-2 md:order-1">
+                            <div class="card-gradient rounded-2xl p-6 border border-yellow-500/30 hover:border-yellow-500 transition">
+                                <div class="flex items-center gap-3 justify-end mb-3">
+                                    <span class="text-yellow-400 font-bold">المستوى الثالث</span>
+                                    <div class="w-10 h-10 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-paint-brush text-yellow-400"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">العروض وBlade</h3>
+                                <p class="text-gray-400 text-sm">Views, Blade Templates, Components, Layouts</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center z-10 shadow-lg shadow-yellow-500/30 order-1 md:order-2">
+                            <span class="font-bold text-gray-900">3</span>
+                        </div>
+                        <div class="flex-1 order-3"></div>
+                    </div>
+                    
+                    <!-- Level 4 -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 order-3 md:order-1"></div>
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center z-10 shadow-lg shadow-green-500/30 order-1 md:order-2">
+                            <span class="font-bold">4</span>
+                        </div>
+                        <div class="flex-1 text-right order-2 md:order-3">
+                            <div class="card-gradient rounded-2xl p-6 border border-green-500/30 hover:border-green-500 transition">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-database text-green-400"></i>
+                                    </div>
+                                    <span class="text-green-400 font-bold">المستوى الرابع</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">قواعد البيانات</h3>
+                                <p class="text-gray-400 text-sm">Migrations, Seeders, Eloquent, Relationships</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 5 -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 text-left md:text-right order-2 md:order-1">
+                            <div class="card-gradient rounded-2xl p-6 border border-teal-500/30 hover:border-teal-500 transition">
+                                <div class="flex items-center gap-3 justify-end mb-3">
+                                    <span class="text-teal-400 font-bold">المستوى الخامس</span>
+                                    <div class="w-10 h-10 bg-teal-500/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-shield-alt text-teal-400"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">الأمان والمصادقة</h3>
+                                <p class="text-gray-400 text-sm">Authentication, Authorization, Policies, Gates</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 bg-teal-500 rounded-full flex items-center justify-center z-10 shadow-lg shadow-teal-500/30 order-1 md:order-2">
+                            <span class="font-bold">5</span>
+                        </div>
+                        <div class="flex-1 order-3"></div>
+                    </div>
+                    
+                    <!-- Level 6 -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 order-3 md:order-1"></div>
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center z-10 shadow-lg shadow-blue-500/30 order-1 md:order-2">
+                            <span class="font-bold">6</span>
+                        </div>
+                        <div class="flex-1 text-right order-2 md:order-3">
+                            <div class="card-gradient rounded-2xl p-6 border border-blue-500/30 hover:border-blue-500 transition">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-plug text-blue-400"></i>
+                                    </div>
+                                    <span class="text-blue-400 font-bold">المستوى السادس</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">APIs والخدمات</h3>
+                                <p class="text-gray-400 text-sm">REST API, Sanctum, Resources, Versioning</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Level 7 -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 text-left md:text-right order-2 md:order-1">
+                            <div class="card-gradient rounded-2xl p-6 border border-purple-500/30 hover:border-purple-500 transition">
+                                <div class="flex items-center gap-3 justify-end mb-3">
+                                    <span class="text-purple-400 font-bold">المستوى السابع</span>
+                                    <div class="w-10 h-10 bg-purple-500/20 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-crown text-purple-400"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2">المواضيع المتقدمة</h3>
+                                <p class="text-gray-400 text-sm">Events, Queues, Testing, Packages, Deployment</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center z-10 shadow-lg shadow-purple-500/30 order-1 md:order-2">
+                            <span class="font-bold">7</span>
+                        </div>
+                        <div class="flex-1 order-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Concepts Section -->
+    <section class="py-20" id="concepts">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4 relative inline-block section-title">جميع المفاهيم</h2>
+                <p class="text-gray-400 mt-8">انقر على كل قسم لاستكشاف المفاهيم وتتبع تقدمك</p>
+            </div>
+            
+            <div class="space-y-6" id="conceptsContainer">
+                <!-- Concepts will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="py-20 bg-gray-900/50" id="progress">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black mb-4 relative inline-block section-title">تقدمك في التعلم</h2>
+                <p class="text-gray-400 mt-8">تتبع إنجازاتك في كل مستوى</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6" id="progressGrid">
+                <!-- Progress circles will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <div class="w-12 h-12 laravel-gradient rounded-xl flex items-center justify-center">
+                        <i class="fab fa-laravel text-2xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold">Laravel Master</span>
+                </div>
+                <p class="text-gray-400 mb-6">رحلتك نحو احتراف Laravel تبدأ هنا</p>
+                <div class="flex justify-center gap-6">
+                    <a href="https://laravel.com/docs" target="_blank" class="text-gray-400 hover:text-red-400 transition">
+                        <i class="fas fa-book text-xl"></i>
+                    </a>
+                    <a href="https://github.com/laravel/laravel" target="_blank" class="text-gray-400 hover:text-red-400 transition">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://laracasts.com" target="_blank" class="text-gray-400 hover:text-red-400 transition">
+                        <i class="fas fa-play-circle text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-600 mt-8 text-sm">صُنع بـ ❤️ لمجتمع Laravel العربي</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Laravel Concepts Data
+        const laravelConcepts = [
+            {
+                id: 'prerequisites',
+                title: 'المتطلبات الأساسية',
+                icon: 'fa-graduation-cap',
+                color: 'red',
+                description: 'ما يجب أن تعرفه قبل البدء في Laravel',
+                achievement: 'ستكون جاهزاً لفهم Laravel بشكل صحيح',
+                topics: [
+                    { name: 'PHP الأساسية', desc: 'المتغيرات، الدوال، المصفوفات، الحلقات، الشروط' },
+                    { name: 'البرمجة الكائنية OOP', desc: 'Classes, Objects, Inheritance, Interfaces, Traits' },
+                    { name: 'Composer', desc: 'مدير الحزم لـ PHP - التثبيت والاستخدام' },
+                    { name: 'HTML/CSS/JavaScript', desc: 'أساسيات الواجهات الأمامية' },
+                    { name: 'قواعد البيانات SQL', desc: 'SELECT, INSERT, UPDATE, DELETE, JOIN' },
+                    { name: 'Git الأساسي', desc: 'التحكم في الإصدارات - commit, push, pull, branch' },
+                    { name: 'Command Line', desc: 'استخدام سطر الأوامر الأساسي' },
+                    { name: 'HTTP Basics', desc: 'GET, POST, PUT, DELETE - طلبات واستجابات' }
+                ]
+            },
+            {
+                id: 'installation',
+                title: 'التثبيت وبنية المشروع',
+                icon: 'fa-download',
+                color: 'orange',
+                description: 'كيفية تثبيت Laravel وفهم بنية المجلدات',
+                achievement: 'ستتمكن من إنشاء مشروع Laravel جديد وفهم كل مجلد',
+                topics: [
+                    { name: 'تثبيت Laravel', desc: 'composer create-project laravel/laravel project-name' },
+                    { name: 'Laravel Installer', desc: 'تثبيت واستخدام laravel new command' },
+                    { name: 'مجلد app/', desc: 'يحتوي على كود التطبيق الأساسي (Models, Controllers, etc)' },
+                    { name: 'مجلد routes/', desc: 'يحتوي على ملفات التوجيه (web.php, api.php)' },
+                    { name: 'مجلد resources/', desc: 'العروض (views) وملفات CSS/JS الخام' },
+                    { name: 'مجلد config/', desc: 'جميع ملفات الإعدادات' },
+                    { name: 'مجلد database/', desc: 'الهجرات والبذور والمصانع' },
+                    { name: 'مجلد public/', desc: 'نقطة الدخول للتطبيق والملفات العامة' },
+                    { name: 'مجلد storage/', desc: 'الملفات المرفوعة واللوجات والكاش' },
+                    { name: 'ملف .env', desc: 'متغيرات البيئة (قاعدة البيانات، المفاتيح)' },
+                    { name: 'ملف composer.json', desc: 'تبعيات المشروع والإعدادات' },
+                    { name: 'Artisan CLI', desc: 'واجهة سطر أوامر Laravel - php artisan' }
+                ]
+            },
+            {
+                id: 'routing',
+                title: 'التوجيه (Routing)',
+                icon: 'fa-route',
+                color: 'yellow',
+                description: 'كيفية توجيه الطلبات إلى الكود المناسب',
+                achievement: 'ستتمكن من إنشاء جميع أنواع المسارات والتعامل معها',
+                topics: [
+                    { name: 'Basic Routes', desc: 'Route::get(), post(), put(), patch(), delete()' },
+                    { name: 'Route Parameters', desc: 'المعاملات الإجبارية {id} والاختيارية {id?}' },
+                    { name: 'Named Routes', desc: 'تسمية المسارات واستخدام route() helper' },
+                    { name: 'Route Groups', desc: 'تجميع المسارات مع prefix, middleware, namespace' },
+                    { name: 'Route Model Binding', desc: 'ربط المعاملات تلقائياً بالنماذج' },
+                    { name: 'Resource Routes', desc: 'Route::resource() لعمليات CRUD كاملة' },
+                    { name: 'API Routes', desc: 'المسارات في api.php مع prefix تلقائي' },
+                    { name: 'Route Caching', desc: 'php artisan route:cache لتحسين الأداء' },
+                    { name: 'Fallback Routes', desc: 'Route::fallback() للمسارات غير الموجودة' },
+                    { name: 'Rate Limiting', desc: 'تحديد عدد الطلبات المسموحة' }
+                ]
+            },
+            {
+                id: 'controllers',
+                title: 'المتحكمات (Controllers)',
+                icon: 'fa-gamepad',
+                color: 'green',
+                description: 'تنظيم منطق التطبيق في فئات منفصلة',
+                achievement: 'ستتمكن من إنشاء متحكمات منظمة واحترافية',
+                topics: [
+                    { name: 'إنشاء Controller', desc: 'php artisan make:controller UserController' },
+                    { name: 'Resource Controllers', desc: 'make:controller --resource مع 7 methods جاهزة' },
+                    { name: 'Single Action Controllers', desc: '__invoke() method للمتحكمات البسيطة' },
+                    { name: 'Controller Middleware', desc: '$this->middleware() في constructor' },
+                    { name: 'Dependency Injection', desc: 'حقن التبعيات في constructor أو methods' },
+                    { name: 'API Controllers', desc: 'make:controller --api بدون create و edit' },
+                    { name: 'Nested Resources', desc: 'Route::resource(posts.comments) للموارد المتداخلة' },
+                    { name: 'Controller Namespacing', desc: 'تنظيم المتحكمات في مجلدات فرعية' }
+                ]
+            },
+            {
+                id: 'requests',
+                title: 'الطلبات (Requests)',
+                icon: 'fa-inbox',
+                color: 'teal',
+                description: 'التعامل مع البيانات الواردة من المستخدم',
+                achievement: 'ستتمكن من استقبال ومعالجة جميع أنواع البيانات',
+                topics: [
+                    { name: 'Request Object', desc: 'الوصول للطلب عبر $request أو Request facade' },
+                    { name: 'Input Retrieval', desc: 'input(), all(), only(), except(), query()' },
+                    { name: 'Old Input', desc: 'old() لاسترجاع القيم السابقة بعد الخطأ' },
+                    { name: 'Files Upload', desc: 'file(), hasFile(), store(), storeAs()' },
+                    { name: 'Request Path & URL', desc: 'path(), url(), fullUrl(), is()' },
+                    { name: 'Request Headers', desc: 'header(), bearerToken(), headers' },
+                    { name: 'Form Requests', desc: 'make:request للتحقق المنفصل' },
+                    { name: 'Request Merging', desc: 'merge(), replace() لتعديل البيانات' },
+                    { name: 'Flash Data', desc: 'flash(), flashOnly(), flashExcept()' }
+                ]
+            },
+            {
+                id: 'validation',
+                title: 'التحقق من البيانات (Validation)',
+                icon: 'fa-check-double',
+                color: 'blue',
+                description: 'التأكد من صحة البيانات قبل معالجتها',
+                achievement: 'ستتمكن من تطبيق جميع قواعد التحقق وإنشاء قواعد مخصصة',
+                topics: [
+                    { name: 'Basic Validation', desc: '$request->validate([rules])' },
+                    { name: 'Validation Rules', desc: 'required, email, min, max, unique, exists, etc' },
+                    { name: 'Custom Messages', desc: 'تخصيص رسائل الخطأ لكل قاعدة' },
+                    { name: 'Form Request Validation', desc: 'rules() و messages() في Form Request' },
+                    { name: 'Conditional Rules', desc: 'sometimes, required_if, required_with' },
+                    { name: 'Array Validation', desc: 'التحقق من المصفوفات items.*.name' },
+                    { name: 'Custom Rules', desc: 'php artisan make:rule لقواعد مخصصة' },
+                    { name: 'Validator Facade', desc: 'Validator::make() للتحكم اليدوي' },
+                    { name: 'After Validation Hooks', desc: 'after() callback للمنطق الإضافي' },
+                    { name: 'Displaying Errors', desc: '$errors variable و @error directive' }
+                ]
+            },
+            {
+                id: 'views',
+                title: 'العروض (Views & Blade)',
+                icon: 'fa-eye',
+                color: 'purple',
+                description: 'إنشاء واجهات المستخدم باستخدام Blade',
+                achievement: 'ستتمكن من بناء واجهات ديناميكية ومنظمة',
+                topics: [
+                    { name: 'Creating Views', desc: 'ملفات .blade.php في resources/views' },
+                    { name: 'Passing Data', desc: 'view(name, [data]) أو with() أو compact()' },
+                    { name: 'Blade Syntax', desc: '{{ }} للطباعة و {!! !!} للـ HTML الخام' },
+                    { name: 'Control Structures', desc: '@if, @else, @foreach, @for, @while, @switch' },
+                    { name: 'Loops Variables', desc: '$loop->index, first, last, count, etc' },
+                    { name: 'Template Inheritance', desc: '@extends, @section, @yield, @parent' },
+                    { name: 'Components', desc: '@component, x-component, anonymous components' },
+                    { name: 'Slots', desc: 'x-slot للمحتوى الديناميكي في Components' },
+                    { name: '@include', desc: 'تضمين ملفات views جزئية' },
+                    { name: '@each', desc: 'تكرار include لكل عنصر في مصفوفة' },
+                    { name: 'Blade Directives', desc: '@auth, @guest, @env, @production, @csrf' },
+                    { name: 'Custom Directives', desc: 'Blade::directive() لإنشاء directives مخصصة' },
+                    { name: 'View Composers', desc: 'مشاركة بيانات مع views متعددة تلقائياً' },
+                    { name: 'Blade Stacks', desc: '@push, @stack للـ scripts و styles' }
+                ]
+            },
+            {
+                id: 'database',
+                title: 'قواعد البيانات (Database)',
+                icon: 'fa-database',
+                color: 'indigo',
+                description: 'الاتصال وإدارة قواعد البيانات',
+                achievement: 'ستتمكن من تصميم وإدارة قواعد بيانات كاملة',
+                topics: [
+                    { name: 'Configuration', desc: 'إعداد الاتصال في .env و config/database.php' },
+                    { name: 'Migrations', desc: 'php artisan make:migration لإنشاء الجداول' },
+                    { name: 'Migration Methods', desc: 'up(), down(), Schema::create(), table()' },
+                    { name: 'Column Types', desc: 'string, integer, boolean, text, timestamp, etc' },
+                    { name: 'Column Modifiers', desc: 'nullable(), default(), unique(), index()' },
+                    { name: 'Foreign Keys', desc: 'foreignId(), constrained(), cascadeOnDelete()' },
+                    { name: 'Running Migrations', desc: 'migrate, migrate:rollback, migrate:fresh' },
+                    { name: 'Seeders', desc: 'make:seeder لإضافة بيانات تجريبية' },
+                    { name: 'Factories', desc: 'make:factory لإنشاء بيانات وهمية' },
+                    { name: 'Query Builder', desc: 'DB::table() للاستعلامات المباشرة' },
+                    { name: 'Raw Queries', desc: 'DB::select(), insert(), update(), delete()' },
+                    { name: 'Transactions', desc: 'DB::transaction() للعمليات الآمنة' }
+                ]
+            },
+            {
+                id: 'eloquent',
+                title: 'Eloquent ORM',
+                icon: 'fa-cubes',
+                color: 'pink',
+                description: 'التعامل مع قاعدة البيانات بطريقة كائنية',
+                achievement: 'ستتمكن من استخدام Eloquent باحترافية كاملة',
+                topics: [
+                    { name: 'Creating Models', desc: 'php artisan make:model Post' },
+                    { name: 'Table Names', desc: '$table property لتحديد اسم الجدول' },
+                    { name: 'Primary Keys', desc: '$primaryKey و $incrementing' },
+                    { name: 'Timestamps', desc: '$timestamps, created_at, updated_at' },
+                    { name: 'Mass Assignment', desc: '$fillable و $guarded للحماية' },
+                    { name: 'Retrieving Models', desc: 'all(), find(), first(), get()' },
+                    { name: 'Query Scopes', desc: 'Local و Global Scopes للاستعلامات المتكررة' },
+                    { name: 'Creating Records', desc: 'create(), save(), firstOrCreate()' },
+                    { name: 'Updating Records', desc: 'update(), save(), updateOrCreate()' },
+                    { name: 'Deleting Records', desc: 'delete(), destroy(), forceDelete()' },
+                    { name: 'Soft Deletes', desc: 'SoftDeletes trait للحذف الناعم' },
+                    { name: 'Accessors', desc: 'get{Attribute}Attribute للقيم المحسوبة' },
+                    { name: 'Mutators', desc: 'set{Attribute}Attribute لتعديل القيم' },
+                    { name: 'Casting', desc: '$casts لتحويل الأنواع تلقائياً' },
+                    { name: 'Collections', desc: 'طرق Collection مثل map, filter, pluck' }
+                ]
+            },
+            {
+                id: 'relationships',
+                title: 'العلاقات (Relationships)',
+                icon: 'fa-project-diagram',
+                color: 'cyan',
+                description: 'ربط النماذج ببعضها البعض',
+                achievement: 'ستتمكن من تصميم علاقات معقدة بين الجداول',
+                topics: [
+                    { name: 'One To One', desc: 'hasOne() و belongsTo() - مستخدم وملف شخصي' },
+                    { name: 'One To Many', desc: 'hasMany() و belongsTo() - مقال وتعليقات' },
+                    { name: 'Many To Many', desc: 'belongsToMany() - مستخدمين وأدوار' },
+                    { name: 'Pivot Tables', desc: 'جداول وسيطة مع withPivot(), withTimestamps()' },
+                    { name: 'Has Many Through', desc: 'علاقة عبر جدول وسيط' },
+                    { name: 'Polymorphic Relations', desc: 'morphTo(), morphMany() - تعليقات لأنواع متعددة' },
+                    { name: 'Many To Many Polymorphic', desc: 'morphToMany(), morphedByMany() - tags' },
+                    { name: 'Eager Loading', desc: 'with() لتحميل العلاقات مسبقاً' },
+                    { name: 'Lazy Eager Loading', desc: 'load() لتحميل العلاقات لاحقاً' },
+                    { name: 'Constraining Eager Loads', desc: 'with([relation => callback])' },
+                    { name: 'Querying Relations', desc: 'has(), whereHas(), doesntHave()' },
+                    { name: 'Inserting Related', desc: 'save(), create(), associate(), attach()' },
+                    { name: 'Syncing Relations', desc: 'sync(), toggle() للـ many-to-many' }
+                ]
+            },
+            {
+                id: 'authentication',
+                title: 'المصادقة (Authentication)',
+                icon: 'fa-user-shield',
+                color: 'emerald',
+                description: 'تسجيل الدخول والخروج وإدارة المستخدمين',
+                achievement: 'ستتمكن من بناء نظام مصادقة كامل وآمن',
+                topics: [
+                    { name: 'Laravel Breeze', desc: 'حزمة بسيطة للمصادقة مع Blade أو Vue/React' },
+                    { name: 'Laravel Jetstream', desc: 'حزمة متقدمة مع Teams و 2FA' },
+                    { name: 'Laravel Fortify', desc: 'Backend فقط للمصادقة' },
+                    { name: 'Manual Auth', desc: 'Auth::attempt(), login(), logout()' },
+                    { name: 'Remember Me', desc: 'تذكرني عند تسجيل الدخول' },
+                    { name: 'Password Reset', desc: 'إعادة تعيين كلمة المرور عبر البريد' },
+                    { name: 'Email Verification', desc: 'MustVerifyEmail interface' },
+                    { name: 'Auth Guards', desc: 'web, api guards للأنواع المختلفة' },
+                    { name: 'Auth Middleware', desc: 'auth, guest, verified middleware' },
+                    { name: 'Accessing User', desc: 'Auth::user(), auth()->user(), $request->user()' },
+                    { name: 'Hashing Passwords', desc: 'Hash::make(), Hash::check()' }
+                ]
+            },
+            {
+                id: 'authorization',
+                title: 'التفويض (Authorization)',
+                icon: 'fa-lock',
+                color: 'amber',
+                description: 'التحكم في صلاحيات المستخدمين',
+                achievement: 'ستتمكن من بناء نظام صلاحيات متقدم',
+                topics: [
+                    { name: 'Gates', desc: 'Gate::define() لصلاحيات بسيطة' },
+                    { name: 'Using Gates', desc: 'Gate::allows(), denies(), check(), any(), none()' },
+                    { name: 'Policies', desc: 'make:policy للصلاحيات المرتبطة بـ Model' },
+                    { name: 'Policy Methods', desc: 'viewAny, view, create, update, delete, etc' },
+                    { name: 'Authorizing Actions', desc: '$this->authorize() في Controller' },
+                    { name: 'Via Middleware', desc: 'can:update,post middleware' },
+                    { name: 'Blade Authorization', desc: '@can, @cannot, @canany directives' },
+                    { name: 'Policy Responses', desc: 'Response::allow(), deny() مع رسائل' },
+                    { name: 'Guest Users', desc: 'التعامل مع المستخدمين غير المسجلين' }
+                ]
+            },
+            {
+                id: 'middleware',
+                title: 'الوسطاء (Middleware)',
+                icon: 'fa-filter',
+                color: 'rose',
+                description: 'فلترة الطلبات قبل وبعد المعالجة',
+                achievement: 'ستتمكن من إنشاء طبقات حماية وفلترة متعددة',
+                topics: [
+                    { name: 'Creating Middleware', desc: 'php artisan make:middleware CheckAge' },
+                    { name: 'Before Middleware', desc: 'تنفيذ كود قبل الطلب' },
+                    { name: 'After Middleware', desc: 'تنفيذ كود بعد الاستجابة' },
+                    { name: 'Registering Middleware', desc: 'Kernel.php - global, route, groups' },
+                    { name: 'Middleware Parameters', desc: 'تمرير معاملات للـ middleware' },
+                    { name: 'Terminable Middleware', desc: 'terminate() للتنفيذ بعد الإرسال' },
+                    { name: 'Built-in Middleware', desc: 'auth, throttle, cors, etc' },
+                    { name: 'Middleware Groups', desc: 'web, api groups المعدة مسبقاً' },
+                    { name: 'Middleware Priority', desc: 'ترتيب تنفيذ Middleware' }
+                ]
+            },
+            {
+                id: 'api',
+                title: 'بناء APIs',
+                icon: 'fa-plug',
+                color: 'sky',
+                description: 'إنشاء واجهات برمجية RESTful',
+                achievement: 'ستتمكن من بناء APIs احترافية وآمنة',
+                topics: [
+                    { name: 'API Routes', desc: 'routes/api.php مع /api prefix' },
+                    { name: 'API Resources', desc: 'make:resource لتحويل Models لـ JSON' },
+                    { name: 'Resource Collections', desc: 'ResourceCollection للقوائم' },
+                    { name: 'Conditional Attributes', desc: 'when(), mergeWhen() في Resources' },
+                    { name: 'API Responses', desc: 'response()->json() مع status codes' },
+                    { name: 'Laravel Sanctum', desc: 'مصادقة API بـ tokens بسيطة' },
+                    { name: 'Token Abilities', desc: 'صلاحيات محددة لكل token' },
+                    { name: 'API Versioning', desc: 'v1, v2 للإصدارات المختلفة' },
+                    { name: 'Rate Limiting', desc: 'throttle middleware للحد من الطلبات' },
+                    { name: 'CORS', desc: 'إعدادات Cross-Origin في config/cors.php' },
+                    { name: 'API Documentation', desc: 'Swagger/OpenAPI لتوثيق الـ API' }
+                ]
+            },
+            {
+                id: 'storage',
+                title: 'التخزين والملفات',
+                icon: 'fa-folder-open',
+                color: 'lime',
+                description: 'رفع وإدارة الملفات',
+                achievement: 'ستتمكن من التعامل مع جميع عمليات الملفات',
+                topics: [
+                    { name: 'Storage Facade', desc: 'Storage::put(), get(), delete(), exists()' },
+                    { name: 'Disks', desc: 'local, public, s3 في config/filesystems.php' },
+                    { name: 'File Uploads', desc: '$request->file()->store()' },
+                    { name: 'File Validation', desc: 'file, image, mimes, max size rules' },
+                    { name: 'Public Disk', desc: 'php artisan storage:link للرابط العام' },
+                    { name: 'File URLs', desc: 'Storage::url() للحصول على الرابط' },
+                    { name: 'Temporary URLs', desc: 'temporaryUrl() للروابط المؤقتة (S3)' },
+                    { name: 'File Metadata', desc: 'size(), lastModified(), mimeType()' },
+                    { name: 'Directories', desc: 'makeDirectory(), deleteDirectory(), files()' },
+                    { name: 'Cloud Storage', desc: 'الاتصال بـ Amazon S3, DigitalOcean Spaces' }
+                ]
+            },
+            {
+                id: 'mail',
+                title: 'البريد الإلكتروني',
+                icon: 'fa-envelope',
+                color: 'violet',
+                description: 'إرسال الإيميلات بأنواعها',
+                achievement: 'ستتمكن من إرسال إيميلات احترافية ومتنوعة',
+                topics: [
+                    { name: 'Configuration', desc: 'MAIL_* في .env (smtp, mailgun, ses)' },
+                    { name: 'Creating Mailables', desc: 'php artisan make:mail OrderShipped' },
+                    { name: 'Mailable Structure', desc: 'envelope(), content(), attachments()' },
+                    { name: 'Sending Mail', desc: 'Mail::to()->send() أو queue()' },
+                    { name: 'Mail Views', desc: 'Blade templates للإيميلات' },
+                    { name: 'Markdown Mails', desc: 'make:mail --markdown للقوالب الجاهزة' },
+                    { name: 'Attachments', desc: 'attach(), attachFromStorage()' },
+                    { name: 'Inline Attachments', desc: 'embed() للصور داخل الإيميل' },
+                    { name: 'Queued Mails', desc: 'ShouldQueue لإرسال غير متزامن' },
+                    { name: 'Mail Preview', desc: 'Route لعرض الإيميل في المتصفح' },
+                    { name: 'Notifications', desc: 'إرسال إشعارات عبر البريد' }
+                ]
+            },
+            {
+                id: 'events',
+                title: 'الأحداث والمستمعين',
+                icon: 'fa-bolt',
+                color: 'fuchsia',
+                description: 'نظام الأحداث للتواصل بين أجزاء التطبيق',
+                achievement: 'ستتمكن من بناء تطبيقات modular ومنظمة',
+                topics: [
+                    { name: 'Creating Events', desc: 'php artisan make:event OrderPlaced' },
+                    { name: 'Creating Listeners', desc: 'php artisan make:listener SendOrderEmail' },
+                    { name: 'Registering Events', desc: 'EventServiceProvider $listen array' },
+                    { name: 'Dispatching Events', desc: 'event() helper أو Event::dispatch()' },
+                    { name: 'Event Discovery', desc: 'الاكتشاف التلقائي للـ Events' },
+                    { name: 'Queued Listeners', desc: 'ShouldQueue للتنفيذ في الخلفية' },
+                    { name: 'Event Subscribers', desc: 'فئة واحدة تستمع لأحداث متعددة' },
+                    { name: 'Model Events', desc: 'creating, created, updating, deleted, etc' },
+                    { name: 'Observers', desc: 'make:observer لتجميع model events' },
+                    { name: 'Broadcasting', desc: 'بث الأحداث للمتصفح (Real-time)' }
+                ]
+            },
+            {
+                id: 'queues',
+                title: 'قوائم الانتظار (Queues)',
+                icon: 'fa-tasks',
+                color: 'orange',
+                description: 'تنفيذ المهام الثقيلة في الخلفية',
+                achievement: 'ستتمكن من تحسين أداء التطبيق بشكل كبير',
+                topics: [
+                    { name: 'Configuration', desc: 'QUEUE_CONNECTION في .env (sync, database, redis)' },
+                    { name: 'Creating Jobs', desc: 'php artisan make:job ProcessPodcast' },
+                    { name: 'Job Structure', desc: 'handle() method للمنطق الأساسي' },
+                    { name: 'Dispatching Jobs', desc: 'dispatch(), dispatchSync(), dispatchAfterResponse()' },
+                    { name: 'Job Chaining', desc: 'Bus::chain([]) لتنفيذ متسلسل' },
+                    { name: 'Job Batching', desc: 'Bus::batch([]) لمجموعة مهام' },
+                    { name: 'Queue Workers', desc: 'php artisan queue:work' },
+                    { name: 'Failed Jobs', desc: 'failed_jobs table و queue:failed' },
+                    { name: 'Job Retries', desc: '$tries, $backoff للمحاولات المتكررة' },
+                    { name: 'Job Middleware', desc: 'middleware للتحكم في تنفيذ Jobs' },
+                    { name: 'Rate Limiting Jobs', desc: 'RateLimited middleware' },
+                    { name: 'Horizon', desc: 'لوحة تحكم لمراقبة Queues (Redis)' }
+                ]
+            },
+            {
+                id: 'testing',
+                title: 'الاختبارات (Testing)',
+                icon: 'fa-vial',
+                color: 'green',
+                description: 'كتابة اختبارات لضمان جودة الكود',
+                achievement: 'ستتمكن من كتابة اختبارات شاملة لتطبيقك',
+                topics: [
+                    { name: 'PHPUnit Setup', desc: 'phpunit.xml و tests/ directory' },
+                    { name: 'Feature Tests', desc: 'make:test للاختبارات الكاملة' },
+                    { name: 'Unit Tests', desc: 'make:test --unit للوحدات المعزولة' },
+                    { name: 'HTTP Tests', desc: 'get(), post(), put(), delete() methods' },
+                    { name: 'Response Assertions', desc: 'assertStatus(), assertJson(), assertSee()' },
+                    { name: 'Database Testing', desc: 'RefreshDatabase, assertDatabaseHas()' },
+                    { name: 'Authentication Tests', desc: 'actingAs() لمحاكاة المستخدم' },
+                    { name: 'Mocking', desc: 'Mock objects للتبعيات الخارجية' },
+                    { name: 'Factories in Tests', desc: 'استخدام Factories لإنشاء بيانات' },
+                    { name: 'Browser Tests', desc: 'Laravel Dusk للاختبارات المتصفحية' },
+                    { name: 'Parallel Testing', desc: 'تشغيل الاختبارات بالتوازي' },
+                    { name: 'Code Coverage', desc: 'تقارير تغطية الكود' }
+                ]
+            },
+            {
+                id: 'advanced',
+                title: 'مواضيع متقدمة',
+                icon: 'fa-rocket',
+                color: 'red',
+                description: 'مفاهيم للمحترفين',
+                achievement: 'ستصبح محترفاً في Laravel',
+                topics: [
+                    { name: 'Service Container', desc: 'Dependency Injection container' },
+                    { name: 'Service Providers', desc: 'register() و boot() methods' },
+                    { name: 'Facades', desc: 'Static interface للـ services' },
+                    { name: 'Contracts', desc: 'Interfaces للخدمات الأساسية' },
+                    { name: 'Caching', desc: 'Cache::put(), get(), remember(), forget()' },
+                    { name: 'Sessions', desc: 'session(), Session facade' },
+                    { name: 'Localization', desc: '__(), @lang, تعدد اللغات' },
+                    { name: 'Task Scheduling', desc: 'Console Kernel schedule()' },
+                    { name: 'Artisan Commands', desc: 'make:command للأوامر المخصصة' },
+                    { name: 'Package Development', desc: 'إنشاء حزم Laravel قابلة للتوزيع' },
+                    { name: 'Deployment', desc: 'النشر على Forge, Vapor, VPS' },
+                    { name: 'Performance', desc: 'التحسين، الـ Caching، Optimization' },
+                    { name: 'Logging', desc: 'Log facade والقنوات المختلفة' },
+                    { name: 'Error Handling', desc: 'Handler.php وتخصيص الأخطاء' },
+                    { name: 'Collections Advanced', desc: 'Higher-order messages, lazy collections' },
+                    { name: 'Real-time', desc: 'WebSockets مع Laravel Echo و Pusher' }
+                ]
+            }
+        ];
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            renderConcepts();
+            renderProgressCircles();
+            updateTotalProgress();
+            loadProgress();
+        });
+
+        // Render all concept sections
+        function renderConcepts() {
+            const container = document.getElementById('conceptsContainer');
+            container.innerHTML = laravelConcepts.map((section, index) => `
+                <div class="concept-card card-gradient rounded-3xl border border-gray-700/50 overflow-hidden" data-section="${section.id}">
+                    <div class="p-6 cursor-pointer" onclick="toggleSection('${section.id}')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 bg-${section.color}-500/20 rounded-2xl flex items-center justify-center">
+                                    <i class="fas ${section.icon} text-2xl text-${section.color}-400"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-3 mb-1">
+                                        <span class="text-xs bg-${section.color}-500/20 text-${section.color}-400 px-3 py-1 rounded-full">
+                                            ${index + 1} من ${laravelConcepts.length}
+                                        </span>
+                                        <span class="text-xs text-gray-500">${section.topics.length} مفهوم</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold">${section.title}</h3>
+                                    <p class="text-gray-400 text-sm mt-1">${section.description}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="text-left hidden sm:block">
+                                    <p class="text-xs text-gray-500">الإنجاز</p>
+                                    <p class="text-lg font-bold text-${section.color}-400" id="progress-${section.id}">0%</p>
+                                </div>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300" id="arrow-${section.id}"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="max-h-0 opacity-0 overflow-hidden transition-all duration-500" id="content-${section.id}">
+                        <div class="px-6 pb-6">
+                            <div class="bg-${section.color}-500/10 border border-${section.color}-500/20 rounded-xl p-4 mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="fas fa-trophy text-${section.color}-400"></i>
+                                    <span class="font-bold text-${section.color}-400">بعد إتمام هذا القسم:</span>
+                                </div>
+                                <p class="text-gray-300">${section.achievement}</p>
+                            </div>
+                            
+                            <div class="grid gap-3">
+                                ${section.topics.map((topic, topicIndex) => `
+                                    <div class="flex items-start gap-4 p-4 bg-gray-800/50 rounded-xl hover:bg-gray-800 transition group ${isChecked(section.id, topicIndex) ? 'checked' : ''}" 
+                                         data-topic="${section.id}-${topicIndex}">
+                                        <button onclick="toggleTopic('${section.id}', ${topicIndex})" 
+                                                class="checkmark w-6 h-6 rounded-lg border-2 border-gray-600 flex items-center justify-center flex-shrink-0 mt-1 hover:border-${section.color}-400 transition">
+                                            <i class="fas fa-check text-xs text-white opacity-0"></i>
+                                        </button>
+                                        <div class="flex-1">
+                                            <h4 class="font-bold text-white group-hover:text-${section.color}-400 transition">${topic.name}</h4>
+                                            <p class="text-gray-400 text-sm mt-1">${topic.desc}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="mt-6 flex items-center justify-between">
+                                <button onclick="markAllSection('${section.id}', true)" 
+                                        class="text-sm text-green-400 hover:text-green-300 transition flex items-center gap-2">
+                                    <i class="fas fa-check-double"></i>
+                                    تحديد الكل كمكتمل
+                                </button>
+                                <button onclick="markAllSection('${section.id}', false)" 
+                                        class="text-sm text-gray-400 hover:text-gray-300 transition flex items-center gap-2">
+                                    <i class="fas fa-undo"></i>
+                                    إعادة تعيين القسم
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle section visibility
+        function toggleSection(sectionId) {
+            const content = document.getElementById(`content-${sectionId}`);
+            const arrow = document.getElementById(`arrow-${sectionId}`);
+            
+            content.classList.toggle('topic-expanded');
+            arrow.classList.toggle('rotate-180');
+        }
+
+        // Toggle topic completion
+        function toggleTopic(sectionId, topicIndex) {
+            const key = `${sectionId}-${topicIndex}`;
+            const progress = getProgress();
+            
+            if (progress[key]) {
+                delete progress[key];
+            } else {
+                progress[key] = true;
+            }
+            
+            saveProgress(progress);
+            updateUI(sectionId, topicIndex);
+            updateSectionProgress(sectionId);
+            updateTotalProgress();
+            renderProgressCircles();
+        }
+
+        // Check if topic is completed
+        function isChecked(sectionId, topicIndex) {
+            const progress = getProgress();
+            return progress[`${sectionId}-${topicIndex}`] === true;
+        }
+
+        // Update UI for a specific topic
+        function updateUI(sectionId, topicIndex) {
+            const element = document.querySelector(`[data-topic="${sectionId}-${topicIndex}"]`);
+            if (element) {
+                element.classList.toggle('checked');
+            }
+        }
+
+        // Update section progress
+        function updateSectionProgress(sectionId) {
+            const section = laravelConcepts.find(s => s.id === sectionId);
+            const progress = getProgress();
+            
+            let completed = 0;
+            section.topics.forEach((_, index) => {
+                if (progress[`${sectionId}-${index}`]) completed++;
+            });
+            
+            const percentage = Math.round((completed / section.topics.length) * 100);
+            const progressEl = document.getElementById(`progress-${sectionId}`);
+            if (progressEl) {
+                progressEl.textContent = `${percentage}%`;
+            }
+        }
+
+        // Update total progress
+        function updateTotalProgress() {
+            const progress = getProgress();
+            let totalTopics = 0;
+            let completedTopics = 0;
+            
+            laravelConcepts.forEach(section => {
+                totalTopics += section.topics.length;
+                section.topics.forEach((_, index) => {
+                    if (progress[`${section.id}-${index}`]) completedTopics++;
+                });
+            });
+            
+            const percentage = Math.round((completedTopics / totalTopics) * 100);
+            document.getElementById('totalProgress').textContent = `${percentage}%`;
+        }
+
+        // Mark all topics in a section
+        function markAllSection(sectionId, completed) {
+            const section = laravelConcepts.find(s => s.id === sectionId);
+            const progress = getProgress();
+            
+            section.topics.forEach((_, index) => {
+                const key = `${sectionId}-${index}`;
+                if (completed) {
+                    progress[key] = true;
+                } else {
+                    delete progress[key];
+                }
+            });
+            
+            saveProgress(progress);
+            
+            // Re-render the section
+            section.topics.forEach((_, index) => {
+                const element = document.querySelector(`[data-topic="${sectionId}-${index}"]`);
+                if (element) {
+                    if (completed) {
+                        element.classList.add('checked');
+                    } else {
+                        element.classList.remove('checked');
+                    }
+                }
+            });
+            
+            updateSectionProgress(sectionId);
+            updateTotalProgress();
+            renderProgressCircles();
+        }
+
+        // Reset all progress
+        function resetProgress() {
+            if (confirm('هل أنت متأكد من إعادة تعيين كل التقدم؟')) {
+                localStorage.removeItem('laravelProgress');
+                location.reload();
+            }
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            laravelConcepts.forEach(section => {
+                updateSectionProgress(section.id);
+                section.topics.forEach((_, index) => {
+                    if (isChecked(section.id, index)) {
+                        const element = document.querySelector(`[data-topic="${section.id}-${index}"]`);
+                        if (element) {
+                            element.classList.add('checked');
+                        }
+                    }
+                });
+            });
+        }
+
+        // Get progress from localStorage
+        function getProgress() {
+            const stored = localStorage.getItem('laravelProgress');
+            return stored ? JSON.parse(stored) : {};
+        }
+
+        // Save progress to localStorage
+        function saveProgress(progress) {
+            localStorage.setItem('laravelProgress', JSON.stringify(progress));
+        }
+
+        // Render progress circles
+        function renderProgressCircles() {
+            const container = document.getElementById('progressGrid');
+            const progress = getProgress();
+            
+            container.innerHTML = laravelConcepts.map(section => {
+                let completed = 0;
+                section.topics.forEach((_, index) => {
+                    if (progress[`${section.id}-${index}`]) completed++;
+                });
+                const percentage = Math.round((completed / section.topics.length) * 100);
+                const circumference = 2 * Math.PI * 40;
+                const offset = circumference - (percentage / 100) * circumference;
+                
+                return `
+                    <div class="card-gradient rounded-2xl p-4 border border-gray-700/50 text-center">
+                        <div class="relative inline-block mb-3">
+                            <svg width="100" height="100" class="transform -rotate-90">
+                                <circle cx="50" cy="50" r="40" stroke="#374151" stroke-width="8" fill="none"/>
+                                <circle cx="50" cy="50" r="40" stroke="url(#gradient-${section.id})" stroke-width="8" fill="none"
+                                        stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"
+                                        stroke-linecap="round" class="progress-ring"/>
+                                <defs>
+                                    <linearGradient id="gradient-${section.id}" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#ff2d20"/>
+                                        <stop offset="100%" style="stop-color:#ff6b6b"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-xl font-bold">${percentage}%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-sm truncate">${section.title}</h4>
+                        <p class="text-xs text-gray-400">${completed}/${section.topics.length}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
